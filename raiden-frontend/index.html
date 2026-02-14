@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Raiden Browser</title>
+</head>
+<body class="theme-dark" id="app">
+    <nav class="navbar">
+        <div class="navbar-title">RAIDEN</div>
+        <div class="navbar-buttons">
+            <button id="menu-button" class="navbar-btn" type="button">Menu</button>
+        </div>
+    </nav>
+
+    <div class="toolbar">
+        <button id="btn-back" class="toolbar-btn" type="button" title="Back (Alt+←)">◀</button>
+        <button id="btn-forward" class="toolbar-btn" type="button" title="Forward (Alt+→)">▶</button>
+        <button id="btn-reload" class="toolbar-btn" type="button" title="Reload (F5)">↻</button>
+        <button id="btn-home" class="toolbar-btn" type="button" title="Home">⌂</button>
+
+        <div class="address-bar">
+            <input type="text" id="address-input" placeholder="Enter URL or search...">
+            <button class="address-btn" type="button">Go</button>
+        </div>
+    </div>
+
+    <div id="tabs-container" style="display: flex; gap: 4px; padding: 4px;">
+        <div class="tabs-bar" id="tabs-bar"></div>
+        <button id="tab-add" class="tab-add" type="button" title="New Tab (Ctrl+T)">+</button>
+    </div>
+
+    <div class="menu-dropdown" id="menu-dropdown" style="display: none;">
+        <div class="menu-item" data-action="toggle-theme">🌙 Toggle Theme</div>
+        <div class="menu-item" data-action="settings">⚙️ Settings</div>
+        <div class="menu-item" data-action="history">🕘 History</div>
+        <div class="menu-item divider"></div>
+        <div class="menu-item" data-action="about">ℹ️ About</div>
+    </div>
+
+    <div class="content">
+        <div id="internal-page" class="internal-page hidden"></div>
+        <iframe id="webview" class="webview" src="about:blank"></iframe>
+    </div>
+
+    <div class="status-bar" id="status-bar">Ready</div>
+
+    <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
+

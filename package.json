@@ -1,0 +1,13 @@
+{
+  "name": "raiden-root",
+  "private": true,
+  "scripts": {
+    "dev": "cd raiden-backend && npx @tauri-apps/cli dev",
+    "dev:frontend": "npm --prefix raiden-frontend run dev",
+    "dev:backend": "cd raiden-backend && npx @tauri-apps/cli dev",
+    "build": "npm --prefix raiden-frontend run build && cd raiden-backend && npx @tauri-apps/cli build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

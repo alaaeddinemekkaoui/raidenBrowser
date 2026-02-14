@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Raiden Browser</title>
+</head>
+<body class="theme-dark" id="app">
+    <nav class="navbar">
+        <div class="navbar-title">RAIDEN</div>
+        <div class="navbar-buttons">
+            <button class="navbar-btn" onclick="toggleMenu()">MENU</button>
+        </div>
+    </nav>
+
+    <div class="toolbar">
+        <button class="toolbar-btn" onclick="goBack()" title="Back (Alt+←)">◀</button>
+        <button class="toolbar-btn" onclick="goForward()" title="Forward (Alt+→)">▶</button>
+        <button class="toolbar-btn" onclick="reload()" title="Reload (F5)">↻</button>
+        <button class="toolbar-btn" onclick="goHome()" title="Home">⌂</button>
+
+        <div class="address-bar">
+            <input type="text" id="address-input" placeholder="Enter URL or search..." 
+                   onkeypress="if(event.key==='Enter') loadAddress()">
+            <button class="address-btn" onclick="loadAddress()">GO</button>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 4px; padding: 4px;">
+        <div class="tabs-bar" id="tabs-bar"></div>
+        <button class="tab-add" onclick="newTab()" title="New Tab (Ctrl+T)">+</button>
+    </div>
+
+    <div class="menu-dropdown" id="menu-dropdown" style="display: none;">
+        <div class="menu-item" onclick="toggleTheme(); toggleMenu()">🌙 Toggle Theme</div>
+        <div class="menu-item" onclick="navigateTo('settings'); toggleMenu()">⚙️ Settings</div>
+        <div class="menu-item divider"></div>
+        <div class="menu-item" onclick="navigateTo('about'); toggleMenu()">ℹ️ About</div>
+    </div>
+
+    <div class="content">
+        <iframe id="webview" class="webview" src="about:blank"></iframe>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+
